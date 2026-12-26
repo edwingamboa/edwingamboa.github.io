@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juegos de Edwin Gamboa</title>
-<meta name="description" content="Juegos para el navegador hechos por Edwin Gamboa: para aprender alemán e inglés, y para cantar.">
+<meta name="description" content="Juegos para el navegador hechos por Edwin Gamboa: para aprender alemán e inglés, manejar por la loma y cantar.">
 <meta name="theme-color" content="#f6f7f8">
 <meta property="og:title" content="Juegos de Edwin Gamboa">
-<meta property="og:description" content="Para aprender alemán e inglés, y para cantar. Se abren en el navegador.">
+<meta property="og:description" content="Para aprender alemán e inglés, manejar por la loma y cantar. Se abren en el navegador.">
 <meta property="og:image" content="https://edwingamboa.github.io/miniaturas/sofis-land.jpg">
 <meta property="og:url" content="https://edwingamboa.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4e8c'/%3E%3Cpath d='M11 8l14 8-14 8z' fill='%23ffffff'/%3E%3C/svg%3E">
@@ -85,9 +85,12 @@ ul { list-style: none; margin: 0; padding: 0; }
   .aleman { grid-template-columns: repeat(3, 1fr); }
   .aleman .principal { grid-column: 1 / -1; display: grid; grid-template-columns: 2fr 1fr; gap: 0 clamp(1.25rem, 2.5vw, 2rem); align-items: end; }
   .principal h3 { margin-top: 0; font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 800; letter-spacing: -.025em; line-height: 1; margin-bottom: .6rem; }
-  .pareja { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(1.25rem, 2.5vw, 2rem); }
 }
 
+@media (min-width: 50rem) {
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(1.25rem, 2.5vw, 2rem); }
+  .trio h2 { font-size: clamp(1.4rem, 2.4vw, 1.75rem); }
+}
 footer { margin-top: clamp(3rem, 7vw, 5rem); }
 </style>
 </head>
@@ -95,7 +98,7 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); }
 <div class="hoja">
   <header>
     <h1>Juegos de Edwin Gamboa</h1>
-    <p class="entrada">Para aprender alemán e inglés, y para cantar. Se abren en el navegador, sin instalar nada.</p>
+    <p class="entrada">Para aprender alemán e inglés, manejar por la loma y cantar. Se abren en el navegador, sin instalar nada.</p>
   </header>
 
   <main>
@@ -140,7 +143,7 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); }
       </ul>
     </section>
 
-    <div class="pareja">
+    <div class="trio">
       <section aria-labelledby="ingles">
         <h2 id="ingles">Para aprender inglés</h2>
         <ul class="obras">
@@ -150,6 +153,19 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); }
             <p>Aventura de acción: Edward busca a su familia y vos aprendés palabras en el camino.</p>
             <div class="acciones">
               <a class="abrir" href="https://edwingamboa.github.io/strong-shot/" aria-label="Jugar Strong Shot">Jugar</a>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section aria-labelledby="manejar">
+        <h2 id="manejar">Para manejar</h2>
+        <ul class="obras">
+          <li class="obra">
+            <img src="miniaturas/llevame-ve.jpg" width="1440" height="900" loading="lazy" alt="Vista en primera persona desde una mototaxi subiendo la loma">
+            <h3>¡Llevame, ve!</h3>
+            <p>Llevá pasajeros y mercados por la loma en mototaxi, guala o taxi. Pensado para el celular.</p>
+            <div class="acciones">
+              <a class="abrir" href="https://edwingamboa.github.io/llevame-ve/" aria-label="Jugar ¡Llevame, ve!">Jugar</a>
             </div>
           </li>
         </ul>
