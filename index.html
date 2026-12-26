@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juegos de Edwin Gamboa</title>
+<meta name="description" content="Juegos para el navegador hechos por Edwin Gamboa: para aprender alemán e inglés, y para cantar.">
+<meta name="theme-color" content="#f7b52c">
+<meta property="og:title" content="Juegos de Edwin Gamboa">
+<meta property="og:description" content="Para aprender alemán e inglés, y para cantar. Se abren en el navegador.">
+<meta property="og:image" content="https://edwingamboa.github.io/miniaturas/sofis-land.jpg">
+<meta property="og:url" content="https://edwingamboa.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b1645'/%3E%3Cpath d='M11 8l14 8-14 8z' fill='%23f7b52c'/%3E%3C/svg%3E">
+<link rel="preload" href="fuentes/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fuentes/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --chontaduro: #f7b52c;
+  --mora: #2b1645;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--chontaduro);
+  color: var(--mora);
+  font: 400 1.0625rem/1.45 "Bricolage Grotesque", system-ui, sans-serif;
+}
+.hoja { max-width: 78rem; margin: 0 auto; padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem) 3rem; }
+a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 3px; }
+a:focus-visible { outline: 3px solid var(--mora); outline-offset: 4px; border-radius: 4px; }
+
+h1 {
+  margin: 0;
+  max-width: 13ch;
+  font-size: clamp(2.75rem, 9vw, 6.5rem);
+  font-weight: 800;
+  line-height: .92;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.entrada { margin: 1.25rem 0 0; max-width: 34rem; font-size: 1.25rem; }
+
+h2 { margin: clamp(2.75rem, 6vw, 4.5rem) 0 1.25rem; font-size: 1.75rem; font-weight: 700; line-height: 1.1; letter-spacing: -.015em; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+.obras { display: grid; gap: 2.25rem clamp(1.25rem, 2.5vw, 2rem); }
+.obra { position: relative; }
+.obra img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  border: 3px solid var(--mora);
+  border-radius: 10px;
+  background: var(--mora);
+}
+.obra h3 { margin: .8rem 0 .15rem; font-size: 1.375rem; font-weight: 700; line-height: 1.15; }
+.obra h3 a { text-decoration: none; }
+/* Toda la tarjeta abre el juego; el enlace al código queda por encima. */
+.obra h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+.obra h3 a:focus-visible { outline: none; }
+.obra h3 a:focus-visible::after { outline: 3px solid var(--mora); outline-offset: 5px; }
+.obra:hover h3 a { text-decoration: underline; text-decoration-thickness: 3px; }
+.obra p { margin: 0; max-width: 36rem; color: var(--mora); }
+.obra .codigo { position: relative; z-index: 1; display: inline-block; padding: .35rem 0; }
+
+@media (min-width: 44rem) {
+  .aleman { grid-template-columns: repeat(3, 1fr); }
+  .aleman .principal { grid-column: 1 / -1; display: grid; grid-template-columns: 2fr 1fr; gap: 0 clamp(1.25rem, 2.5vw, 2rem); align-items: end; }
+  .principal h3 { margin-top: 0; font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 800; letter-spacing: -.025em; line-height: 1; margin-bottom: .6rem; }
+  .pareja { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(1.25rem, 2.5vw, 2rem); }
+}
+
+.viejos { max-width: 44rem; }
+.viejos li + li { margin-top: .75rem; }
+.viejos a { font-weight: 700; }
+footer { margin-top: clamp(3rem, 7vw, 5rem); }
+</style>
+</head>
+<body>
+<div class="hoja">
+  <header>
+    <h1>Juegos de Edwin Gamboa</h1>
+    <p class="entrada">Para aprender alemán e inglés, y para cantar. Se abren en el navegador, sin instalar nada.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="aleman">
+      <h2 id="aleman">Para aprender alemán</h2>
+      <ul class="obras aleman">
+        <li class="obra principal">
+          <img src="miniaturas/sofis-land.jpg" width="1440" height="900" alt="Casa de Sofis Land vista desde arriba, con dormitorio, baño, sala y cocina">
+          <div>
+            <h3><a href="https://edwingamboa.github.io/sofis-land/">Sofis Land</a></h3>
+            <p>Acompañá a Sofi en su día: despertarse, comer y cuidar la casa, con frases en alemán.</p>
+          </div>
+        </li>
+        <li class="obra">
+          <img src="miniaturas/memory.jpg" width="1440" height="900" loading="lazy" alt="Tablero de memoria con cartas de animales">
+          <h3><a href="https://edwingamboa.github.io/memory/">Memory auf Deutsch</a></h3>
+          <p>Parejas de cartas con palabras en alemán. En línea con amigos o en un solo equipo.</p>
+        </li>
+        <li class="obra">
+          <img src="miniaturas/jael-en-aleman.jpg" width="1440" height="900" loading="lazy" alt="Pregunta de vocabulario con tres respuestas en alemán">
+          <h3><a href="https://edwingamboa.github.io/jael-en-aleman/">Aprende Alemán</a></h3>
+          <p>Sesiones cortas para practicar palabras y armar tu propio diccionario.</p>
+        </li>
+        <li class="obra">
+          <img src="miniaturas/sofis-land-vocab.jpg" width="1440" height="900" loading="lazy" alt="Lista de colores en alemán y español con su dibujo">
+          <h3><a href="https://edwingamboa.github.io/sofis-land-vocab/">Vocabulario de Sofis Land</a></h3>
+          <p>Las palabras y frases que comparten los juegos, con dibujo y audio.</p>
+          <a class="codigo" href="https://github.com/edwingamboa/sofis-land-vocab" aria-label="Ver el código de Vocabulario de Sofis Land">Ver el código</a>
+        </li>
+      </ul>
+    </section>
+
+    <div class="pareja">
+      <section aria-labelledby="ingles">
+        <h2 id="ingles">Para aprender inglés</h2>
+        <ul class="obras">
+          <li class="obra">
+            <img src="miniaturas/strong-shot.jpg" width="1440" height="900" loading="lazy" alt="Menú de Strong Shot con una calle de Hope City">
+            <h3><a href="https://edwingamboa.github.io/strong-shot/">Strong Shot</a></h3>
+            <p>Aventura de acción: Edward busca a su familia y vos aprendés palabras en el camino.</p>
+          </li>
+        </ul>
+      </section>
+      <section aria-labelledby="cantar">
+        <h2 id="cantar">Para cantar y bailar</h2>
+        <ul class="obras">
+          <li class="obra">
+            <img src="miniaturas/mi-karaoke.jpg" width="1440" height="900" loading="lazy" alt="Mi karaoke con dos botones grandes: Cantar y Bailar">
+            <h3><a href="https://edwingamboa.github.io/mi-karaoke/">Mi karaoke</a></h3>
+            <p>Elegí si querés cantar o bailar y arrancá.</p>
+            <a class="codigo" href="https://github.com/edwingamboa/mi-karaoke" aria-label="Ver el código de Mi karaoke">Ver el código</a>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <section aria-labelledby="viejos">
+      <h2 id="viejos">De hace unos años</h2>
+      <ul class="viejos">
+        <li><a href="StrongShot/deploy/">Strong Shot, la primera versión</a>, diseñada con estudiantes de secundaria de Cali.</li>
+        <li><a href="EPOC_PMs_Viewer/">EPOC PMs Viewer</a>, para ver registros de medidas de desempeño en archivos CSV.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer><a href="https://github.com/edwingamboa">Edwin Gamboa en GitHub</a></footer>
+</div>
+</body>
+</html>
