@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juegos de Edwin Gamboa</title>
 <meta name="description" content="Juegos para el navegador hechos por Edwin Gamboa: para aprender alemán e inglés, y para cantar.">
-<meta name="theme-color" content="#f7b52c">
+<meta name="theme-color" content="#f6f7f8">
 <meta property="og:title" content="Juegos de Edwin Gamboa">
 <meta property="og:description" content="Para aprender alemán e inglés, y para cantar. Se abren en el navegador.">
 <meta property="og:image" content="https://edwingamboa.github.io/miniaturas/sofis-land.jpg">
 <meta property="og:url" content="https://edwingamboa.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b1645'/%3E%3Cpath d='M11 8l14 8-14 8z' fill='%23f7b52c'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4e8c'/%3E%3Cpath d='M11 8l14 8-14 8z' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preload" href="fuentes/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face {
@@ -20,31 +20,35 @@
   font-display: swap;
 }
 :root {
-  --chontaduro: #f7b52c;
-  --mora: #2b1645;
+  --fondo: #f6f7f8;
+  --tinta: #1d2329;
+  --gris: #505a64;
+  --linea: #cfd5da;
+  --enlace: #1f4e8c;
+  --enlace-fuerte: #143762;
 }
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  background: var(--chontaduro);
-  color: var(--mora);
+  background: var(--fondo);
+  color: var(--tinta);
   font: 400 1.0625rem/1.45 "Bricolage Grotesque", system-ui, sans-serif;
 }
 .hoja { max-width: 78rem; margin: 0 auto; padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 3rem) 3rem; }
-a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 3px; }
-a:focus-visible { outline: 3px solid var(--mora); outline-offset: 4px; border-radius: 4px; }
+a { color: var(--enlace); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--enlace-fuerte); text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--enlace); outline-offset: 4px; border-radius: 4px; }
 
 h1 {
   margin: 0;
-  max-width: 13ch;
-  font-size: clamp(2.75rem, 9vw, 6.5rem);
+  max-width: 22ch;
+  font-size: clamp(2.25rem, 6vw, 4rem);
   font-weight: 800;
-  line-height: .92;
+  line-height: 1;
   letter-spacing: -.035em;
   text-wrap: balance;
 }
-.entrada { margin: 1.25rem 0 0; max-width: 34rem; font-size: 1.25rem; }
+.entrada { margin: 1.25rem 0 0; max-width: 34rem; font-size: 1.25rem; color: var(--gris); }
 
 h2 { margin: clamp(2.75rem, 6vw, 4.5rem) 0 1.25rem; font-size: 1.75rem; font-weight: 700; line-height: 1.1; letter-spacing: -.015em; }
 ul { list-style: none; margin: 0; padding: 0; }
@@ -57,19 +61,25 @@ ul { list-style: none; margin: 0; padding: 0; }
   height: auto;
   aspect-ratio: 8 / 5;
   object-fit: cover;
-  border: 3px solid var(--mora);
+  border: 1px solid var(--linea);
   border-radius: 10px;
-  background: var(--mora);
+  background: var(--linea);
 }
 .obra h3 { margin: .8rem 0 .15rem; font-size: 1.375rem; font-weight: 700; line-height: 1.15; }
-.obra h3 a { text-decoration: none; }
-/* Toda la tarjeta abre el juego; el enlace al código queda por encima. */
-.obra h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
-.obra h3 a:focus-visible { outline: none; }
-.obra h3 a:focus-visible::after { outline: 3px solid var(--mora); outline-offset: 5px; }
-.obra:hover h3 a { text-decoration: underline; text-decoration-thickness: 3px; }
-.obra p { margin: 0; max-width: 36rem; color: var(--mora); }
-.obra .codigo { position: relative; z-index: 1; display: inline-block; padding: .35rem 0; }
+.obra p { margin: 0; max-width: 36rem; color: var(--gris); }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin-top: .9rem; }
+.abrir {
+  padding: .6rem 1.25rem;
+  border-radius: 6px;
+  background: var(--enlace);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+/* Toda la tarjeta abre la página; el enlace al código queda por encima. */
+.abrir::after { content: ""; position: absolute; inset: 0; }
+.abrir:hover, .obra:hover .abrir { background: var(--enlace-fuerte); color: #fff; }
+.codigo { position: relative; z-index: 1; padding: .6rem 0; }
 
 @media (min-width: 44rem) {
   .aleman { grid-template-columns: repeat(3, 1fr); }
@@ -95,25 +105,37 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); }
         <li class="obra principal">
           <img src="miniaturas/sofis-land.jpg" width="1440" height="900" alt="Casa de Sofis Land vista desde arriba, con dormitorio, baño, sala y cocina">
           <div>
-            <h3><a href="https://edwingamboa.github.io/sofis-land/">Sofis Land</a></h3>
+            <h3>Sofis Land</h3>
             <p>Acompañá a Sofi en su día: despertarse, comer y cuidar la casa, con frases en alemán.</p>
+            <div class="acciones">
+              <a class="abrir" href="https://edwingamboa.github.io/sofis-land/" aria-label="Jugar Sofis Land">Jugar</a>
+            </div>
           </div>
         </li>
         <li class="obra">
           <img src="miniaturas/memory.jpg" width="1440" height="900" loading="lazy" alt="Tablero de memoria con cartas de animales">
-          <h3><a href="https://edwingamboa.github.io/memory/">Memory auf Deutsch</a></h3>
+          <h3>Memory auf Deutsch</h3>
           <p>Parejas de cartas con palabras en alemán. En línea con amigos o en un solo equipo.</p>
+          <div class="acciones">
+            <a class="abrir" href="https://edwingamboa.github.io/memory/" aria-label="Jugar Memory auf Deutsch">Jugar</a>
+          </div>
         </li>
         <li class="obra">
           <img src="miniaturas/jael-en-aleman.jpg" width="1440" height="900" loading="lazy" alt="Pregunta de vocabulario con tres respuestas en alemán">
-          <h3><a href="https://edwingamboa.github.io/jael-en-aleman/">Aprende Alemán</a></h3>
+          <h3>Aprende Alemán</h3>
           <p>Sesiones cortas para practicar palabras y armar tu propio diccionario.</p>
+          <div class="acciones">
+            <a class="abrir" href="https://edwingamboa.github.io/jael-en-aleman/" aria-label="Jugar Aprende Alemán">Jugar</a>
+          </div>
         </li>
         <li class="obra">
           <img src="miniaturas/sofis-land-vocab.jpg" width="1440" height="900" loading="lazy" alt="Lista de colores en alemán y español con su dibujo">
-          <h3><a href="https://edwingamboa.github.io/sofis-land-vocab/">Vocabulario de Sofis Land</a></h3>
+          <h3>Vocabulario de Sofis Land</h3>
           <p>Las palabras y frases que comparten los juegos, con dibujo y audio.</p>
-          <a class="codigo" href="https://github.com/edwingamboa/sofis-land-vocab" aria-label="Ver el código de Vocabulario de Sofis Land">Ver el código</a>
+          <div class="acciones">
+            <a class="abrir" href="https://edwingamboa.github.io/sofis-land-vocab/" aria-label="Abrir Vocabulario de Sofis Land">Abrir</a>
+            <a class="codigo" href="https://github.com/edwingamboa/sofis-land-vocab" aria-label="Ver el código de Vocabulario de Sofis Land">Ver el código</a>
+          </div>
         </li>
       </ul>
     </section>
@@ -124,8 +146,11 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); }
         <ul class="obras">
           <li class="obra">
             <img src="miniaturas/strong-shot.jpg" width="1440" height="900" loading="lazy" alt="Menú de Strong Shot con una calle de Hope City">
-            <h3><a href="https://edwingamboa.github.io/strong-shot/">Strong Shot</a></h3>
+            <h3>Strong Shot</h3>
             <p>Aventura de acción: Edward busca a su familia y vos aprendés palabras en el camino.</p>
+            <div class="acciones">
+              <a class="abrir" href="https://edwingamboa.github.io/strong-shot/" aria-label="Jugar Strong Shot">Jugar</a>
+            </div>
           </li>
         </ul>
       </section>
@@ -134,9 +159,12 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); }
         <ul class="obras">
           <li class="obra">
             <img src="miniaturas/mi-karaoke.jpg" width="1440" height="900" loading="lazy" alt="Mi karaoke con dos botones grandes: Cantar y Bailar">
-            <h3><a href="https://edwingamboa.github.io/mi-karaoke/">Mi karaoke</a></h3>
+            <h3>Mi karaoke</h3>
             <p>Elegí si querés cantar o bailar y arrancá.</p>
-            <a class="codigo" href="https://github.com/edwingamboa/mi-karaoke" aria-label="Ver el código de Mi karaoke">Ver el código</a>
+            <div class="acciones">
+              <a class="abrir" href="https://edwingamboa.github.io/mi-karaoke/" aria-label="Abrir Mi karaoke">Abrir</a>
+              <a class="codigo" href="https://github.com/edwingamboa/mi-karaoke" aria-label="Ver el código de Mi karaoke">Ver el código</a>
+            </div>
           </li>
         </ul>
       </section>
