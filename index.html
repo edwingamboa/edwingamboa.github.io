@@ -87,9 +87,31 @@ ul { list-style: none; margin: 0; padding: 0; }
   .principal h3 { margin-top: 0; font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 800; letter-spacing: -.025em; line-height: 1; margin-bottom: .6rem; }
 }
 
-@media (min-width: 50rem) {
-  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(1.25rem, 2.5vw, 2rem); }
-  .trio h2 { font-size: clamp(1.4rem, 2.4vw, 1.75rem); }
+/* Muestra de inglés: queda por encima del enlace que cubre la tarjeta. */
+.ingles { position: relative; z-index: 1; margin-top: 1rem; padding: 1rem 1.1rem; border: 1px solid var(--linea); border-radius: 8px; background: #fff; }
+.ingles .ingles-titulo { color: var(--enlace); font-weight: 700; }
+.ingles .definicion { margin: .5rem 0 .75rem; color: var(--tinta); font-size: 1.25rem; font-weight: 600; line-height: 1.25; }
+.palabras { display: flex; flex-wrap: wrap; gap: .5rem; }
+.palabras button, .respuesta button {
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--enlace);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--enlace);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.palabras button:hover:enabled { background: #e9eff7; }
+.palabras button:disabled { border-color: var(--linea); color: var(--gris); cursor: default; }
+.palabras button.bien { border-color: #1e6b45; background: #1e6b45; color: #fff; }
+.ingles .respuesta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .75rem; min-height: 2.75rem; margin-top: .5rem; }
+.respuesta button { padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: .18em; }
+button:focus-visible { outline: 3px solid var(--enlace); outline-offset: 3px; }
+@media (min-width: 44rem) { 
+  .dos { grid-template-columns: 1fr 1fr; }
+  .apaisada { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(1.25rem, 2.5vw, 2rem); align-items: end; }
 }
 footer { margin-top: clamp(3rem, 7vw, 5rem); }
 </style>
@@ -143,51 +165,93 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); }
       </ul>
     </section>
 
-    <div class="trio">
-      <section aria-labelledby="ingles">
-        <h2 id="ingles">Para aprender inglés</h2>
-        <ul class="obras">
-          <li class="obra">
-            <img src="miniaturas/strong-shot.jpg" width="1440" height="900" loading="lazy" alt="Menú de Strong Shot con una calle de Hope City">
-            <h3>Strong Shot</h3>
-            <p>Aventura de acción: Edward busca a su familia y vos aprendés palabras en el camino.</p>
-            <div class="acciones">
-              <a class="abrir" href="https://edwingamboa.github.io/strong-shot/" aria-label="Jugar Strong Shot">Jugar</a>
-            </div>
-          </li>
-        </ul>
-      </section>
-      <section aria-labelledby="manejar">
-        <h2 id="manejar">Para manejar</h2>
-        <ul class="obras">
-          <li class="obra">
-            <img src="miniaturas/llevame-ve.jpg" width="1440" height="900" loading="lazy" alt="Vista en primera persona desde una mototaxi subiendo la loma">
-            <h3>¡Llevame, ve!</h3>
-            <p>Llevá pasajeros y mercados por la loma en mototaxi, guala o taxi. Pensado para el celular.</p>
-            <div class="acciones">
-              <a class="abrir" href="https://edwingamboa.github.io/llevame-ve/" aria-label="Jugar ¡Llevame, ve!">Jugar</a>
-            </div>
-          </li>
-        </ul>
-      </section>
-      <section aria-labelledby="cantar">
-        <h2 id="cantar">Para cantar y bailar</h2>
-        <ul class="obras">
-          <li class="obra">
-            <img src="miniaturas/mi-karaoke.jpg" width="1440" height="900" loading="lazy" alt="Mi karaoke con dos botones grandes: Cantar y Bailar">
-            <h3>Mi karaoke</h3>
-            <p>Elegí si querés cantar o bailar y arrancá.</p>
-            <div class="acciones">
-              <a class="abrir" href="https://edwingamboa.github.io/mi-karaoke/" aria-label="Abrir Mi karaoke">Abrir</a>
-              <a class="codigo" href="https://github.com/edwingamboa/mi-karaoke" aria-label="Ver el código de Mi karaoke">Ver el código</a>
-            </div>
-          </li>
-        </ul>
-      </section>
-    </div>
+    <section aria-labelledby="universo">
+      <h2 id="universo">Dos aventuras del mismo universo</h2>
+      <ul class="obras dos">
+        <li class="obra">
+          <img src="miniaturas/strong-shot.jpg" width="1440" height="900" loading="lazy" alt="Menú de Strong Shot con una calle de Hope City">
+          <h3>Strong Shot</h3>
+          <p>Edward busca a su familia por Hope City. Es de acción, y cada pista trae palabras nuevas en inglés.</p>
+          <div class="acciones">
+            <a class="abrir" href="https://edwingamboa.github.io/strong-shot/" aria-label="Jugar Strong Shot">Jugar</a>
+          </div>
+          <div class="ingles" id="ingles" role="group" aria-labelledby="ingles-titulo">
+            <p class="ingles-titulo" id="ingles-titulo">Con este aprendés inglés. ¿Qué palabra es?</p>
+            <p class="definicion" id="definicion" lang="en">A female child</p>
+            <div class="palabras" id="palabras" lang="en"></div>
+            <p class="respuesta" id="respuesta" role="status"></p>
+          </div>
+        </li>
+        <li class="obra">
+          <img src="miniaturas/llevame-ve.jpg" width="1440" height="900" loading="lazy" alt="Vista en primera persona desde una mototaxi subiendo la loma">
+          <h3>¡Llevame, ve!</h3>
+          <p>Llevá pasajeros y mercados por la loma en mototaxi, guala o taxi. Pensado para el celular.</p>
+          <div class="acciones">
+            <a class="abrir" href="https://edwingamboa.github.io/llevame-ve/" aria-label="Jugar ¡Llevame, ve!">Jugar</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="cantar">
+      <h2 id="cantar">Para cantar y bailar</h2>
+      <ul class="obras">
+        <li class="obra apaisada">
+          <img src="miniaturas/mi-karaoke.jpg" width="1440" height="900" loading="lazy" alt="Mi karaoke con dos botones grandes: Cantar y Bailar">
+          <div>
+          <h3>Mi karaoke</h3>
+          <p>Elegí si querés cantar o bailar y arrancá.</p>
+          <div class="acciones">
+            <a class="abrir" href="https://edwingamboa.github.io/mi-karaoke/" aria-label="Abrir Mi karaoke">Abrir</a>
+            <a class="codigo" href="https://github.com/edwingamboa/mi-karaoke" aria-label="Ver el código de Mi karaoke">Ver el código</a>
+          </div>
+          </div>
+        </li>
+      </ul>
+    </section>
   </main>
 
   <footer><a href="https://github.com/edwingamboa">Edwin Gamboa en GitHub</a></footer>
 </div>
+<script>
+// Palabras y definiciones tomadas del vocabulario de Strong Shot.
+const preguntas = [
+  ['A female child', 'Daughter', 'hija', ['Son', 'Daughter', 'House']],
+  ['A building in which a family lives', 'House', 'casa', ['House', 'Friend', 'Family']],
+  ['A group of people who are related to each other', 'Family', 'familia', ['Kid', 'House', 'Family']],
+];
+const $ = (id) => document.getElementById(id);
+let turno = 0;
+
+function preguntar(conFoco) {
+  const [definicion, palabra, significado, opciones] = preguntas[turno % preguntas.length];
+  $('definicion').textContent = definicion;
+  $('respuesta').textContent = 'Tocá una respuesta.';
+  $('palabras').replaceChildren(...opciones.map((opcion) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = opcion;
+    b.onclick = () => {
+      if (opcion !== palabra) {
+        b.disabled = true;
+        $('respuesta').textContent = `${opcion} no es. Probá otra.`;
+        return;
+      }
+      b.className = 'bien';
+      for (const otro of $('palabras').children) if (otro !== b) otro.disabled = true;
+      b.onclick = null;
+      const sigue = document.createElement('button');
+      sigue.type = 'button';
+      sigue.textContent = 'Otra palabra';
+      sigue.onclick = () => { turno++; preguntar(true); };
+      $('respuesta').replaceChildren(`¡Eso! ${palabra} es «${significado}».`, sigue);
+    };
+    return b;
+  }));
+  if (conFoco) $('palabras').firstChild.focus({ preventScroll: true });
+}
+preguntar();
+</script>
+<noscript><style>.ingles { display: none; }</style></noscript>
 </body>
 </html>
