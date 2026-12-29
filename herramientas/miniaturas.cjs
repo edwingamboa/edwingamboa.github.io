@@ -27,8 +27,15 @@ const paginas = {
     await p.getByText('Practicar').first().click();
   },
   'sofis-land-vocab': nada,
-  'strong-shot': nada,
-  'mi-karaoke': nada,
+  'strong-shot': async (p) => {
+    // ?shot=describe deja a Edward en una calle, con la cámara lista.
+    await p.goto(`${BASE}strong-shot/?shot=describe`, { waitUntil: 'load' });
+    await p.waitForTimeout(2000);
+  },
+  'mi-karaoke': async (p) => {
+    // La fecha de la versión no va en la portada: envejece.
+    await p.addStyleTag({ content: '#version { visibility: hidden }' });
+  },
   'llevame-ve': async (p) => {
     // El juego deja window.__juego para poner el viaje en un punto exacto.
     await p.waitForFunction(() => window.__juego);
@@ -37,6 +44,7 @@ const paginas = {
       j.parar();
       j.dia();
       j.empezar('don-chucho', 2);
+      j.despejar();
       j.ir(446, 1);
       for (let k = 0; k < 3; k++) j.paso(0.016);
       for (const e of ['globo', 'lugar']) document.getElementById(e).classList.remove('ya');
