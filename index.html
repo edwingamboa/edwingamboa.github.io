@@ -76,6 +76,27 @@ ul { list-style: none; margin: 0; padding: 0; }
   font-weight: 600;
   text-decoration: none;
 }
+/* Varias fotos: se deslizan con el dedo, o con las flechas y los puntos que pone el script. */
+.fotos { position: relative; z-index: 1; }
+.tira { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: 10px; cursor: pointer; }
+.tira::-webkit-scrollbar { display: none; }
+.tira:focus-visible { outline: 3px solid var(--enlace); outline-offset: 3px; }
+.tira li { position: relative; flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.lugar { position: absolute; left: .75rem; bottom: .75rem; padding: .2rem .65rem; border-radius: 6px; background: rgba(29, 35, 41, .85); color: #fff; font-size: .9375rem; font-weight: 600; }
+.paso { position: absolute; top: calc((100% - 2.75rem) / 2); transform: translateY(-50%); width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: rgba(29, 35, 41, .8); cursor: pointer; }
+.paso::before { content: ""; display: block; width: .75rem; height: .75rem; margin: auto; border: solid #fff; border-width: 3px 3px 0 0; }
+.antes::before { transform: translateX(.2rem) rotate(-135deg); }
+.sigue::before { transform: translateX(-.2rem) rotate(45deg); }
+.paso:hover:enabled { background: var(--enlace); }
+.paso:disabled { opacity: 0; }
+.antes { left: .6rem; }
+.sigue { right: .6rem; }
+.puntos { display: flex; justify-content: center; height: 2.75rem; }
+.puntos button { display: grid; place-items: center; width: 2.25rem; padding: 0; border: 0; background: none; cursor: pointer; }
+.puntos button::before { content: ""; width: .7rem; height: .7rem; border: 2px solid var(--enlace); border-radius: 50%; }
+.puntos button[aria-current="true"]::before { background: var(--enlace); }
+.fotos + h3 { margin-top: 0; }
+
 /* Toda la tarjeta abre la página; el enlace al código queda por encima. */
 .abrir::after { content: ""; position: absolute; inset: 0; }
 .abrir:hover, .obra:hover .abrir { background: var(--enlace-fuerte); color: #fff; }
@@ -128,7 +149,14 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); }
       <h2 id="aleman">Para aprender alemán</h2>
       <ul class="obras aleman">
         <li class="obra principal">
-          <img src="miniaturas/sofis-land.jpg" width="1440" height="900" alt="Casa de Sofis Land vista desde arriba, con dormitorio, baño, sala y cocina">
+          <div class="fotos" role="group" aria-label="Fotos de Sofis Land">
+            <ul class="tira" tabindex="0">
+              <li><img src="miniaturas/sofis-land.jpg" width="1440" height="900" alt="Casa de Sofis Land vista desde arriba, con dormitorio, baño, sala y cocina"><span class="lugar">La casa</span></li>
+              <li><img src="miniaturas/sofis-land-2.jpg" width="1440" height="900" loading="lazy" alt="Sofi frente a la heladería y las tiendas del centro comercial"><span class="lugar">El centro comercial</span></li>
+              <li><img src="miniaturas/sofis-land-3.jpg" width="1440" height="900" loading="lazy" alt="Sofi en la calle, entre la casa de la bruja y la granja"><span class="lugar">La casa de la bruja y la granja</span></li>
+              <li><img src="miniaturas/sofis-land-4.jpg" width="1440" height="900" loading="lazy" alt="Sofi en el puente de madera sobre el río, junto al parque de los gatos"><span class="lugar">El río</span></li>
+            </ul>
+          </div>
           <div>
             <h3>Sofis Land</h3>
             <p>Acompañá a Sofi en su día: despertarse, comer y cuidar la casa, con frases en alemán.</p>
@@ -171,7 +199,7 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); }
         <li class="obra">
           <img src="miniaturas/strong-shot.jpg" width="1440" height="900" loading="lazy" alt="Edward con su cámara en una calle de La Loma, buscando a quién tomarle la foto">
           <h3>Strong Shot</h3>
-          <p>Edward busca a su familia por Hope City. Es de acción, y cada pista trae palabras nuevas en inglés.</p>
+          <p>Edward recorre La Loma con su cámara para reunir a su familia. Cada foto trae palabras nuevas en inglés.</p>
           <div class="acciones">
             <a class="abrir" href="https://edwingamboa.github.io/strong-shot/" aria-label="Jugar Strong Shot">Jugar</a>
           </div>
@@ -183,9 +211,16 @@ footer { margin-top: clamp(3rem, 7vw, 5rem); }
           </div>
         </li>
         <li class="obra">
-          <img src="miniaturas/llevame-ve.jpg" width="1440" height="900" loading="lazy" alt="Vista en primera persona desde una mototaxi subiendo la loma">
+          <div class="fotos" role="group" aria-label="Fotos de ¡Llevame, ve!">
+            <ul class="tira" tabindex="0">
+              <li><img src="miniaturas/llevame-ve.jpg" width="1440" height="900" loading="lazy" alt="Vista en primera persona desde una mototaxi subiendo la loma, con el letrero «Yo amo mi loma»"><span class="lugar">La loma</span></li>
+              <li><img src="miniaturas/llevame-ve-2.jpg" width="1440" height="900" loading="lazy" alt="Calle de la loma llegando a El Lucero en mototaxi, con un vecino saludando"><span class="lugar">La loma</span></li>
+              <li><img src="miniaturas/llevame-ve-3.jpg" width="1440" height="900" loading="lazy" alt="Mototaxi pasando por la capilla y los edificios de Ciudad del Plan"><span class="lugar">Ciudad del Plan</span></li>
+              <li><img src="miniaturas/llevame-ve-4.jpg" width="1440" height="900" loading="lazy" alt="Tuk tuk entre las casas bajitas de Ciudad del Plan"><span class="lugar">Ciudad del Plan</span></li>
+            </ul>
+          </div>
           <h3>¡Llevame, ve!</h3>
-          <p>Llevá pasajeros y mercados por la loma en mototaxi, guala o taxi. Pensado para el celular.</p>
+          <p>Llevá pasajeros y mercados por la loma en mototaxi, guala, taxi o tuk tuk. Pensado para el celular.</p>
           <div class="acciones">
             <a class="abrir" href="https://edwingamboa.github.io/llevame-ve/" aria-label="Jugar ¡Llevame, ve!">Jugar</a>
           </div>
@@ -251,6 +286,38 @@ function preguntar(conFoco) {
   if (conFoco) $('palabras').firstChild.focus({ preventScroll: true });
 }
 preguntar();
+
+// Carruseles: flechas, puntos y deslizar. Tocar una foto abre el juego, como en las demás tarjetas.
+for (const fotos of document.querySelectorAll('.fotos')) {
+  const tira = fotos.querySelector('.tira');
+  const total = tira.children.length;
+  const suave = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  const actual = () => Math.round(tira.scrollLeft / tira.clientWidth);
+  const ir = (n) => tira.scrollTo({ left: n * tira.clientWidth, behavior: suave });
+  const boton = (clase, nombre, accion) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = clase;
+    b.setAttribute('aria-label', nombre);
+    b.onclick = accion;
+    return b;
+  };
+  const antes = boton('paso antes', 'Foto anterior', () => ir(actual() - 1));
+  const sigue = boton('paso sigue', 'Foto siguiente', () => ir(actual() + 1));
+  const puntos = document.createElement('div');
+  puntos.className = 'puntos';
+  puntos.append(...Array.from({ length: total }, (_, n) => boton('', `Foto ${n + 1} de ${total}`, () => ir(n))));
+  const pintar = () => {
+    const n = actual();
+    antes.disabled = n === 0;
+    sigue.disabled = n === total - 1;
+    [...puntos.children].forEach((b, k) => b.setAttribute('aria-current', String(k === n)));
+  };
+  tira.addEventListener('scroll', pintar, { passive: true });
+  tira.onclick = () => { location.href = fotos.closest('.obra').querySelector('.abrir').href; };
+  fotos.append(antes, sigue, puntos);
+  pintar();
+}
 </script>
 <noscript><style>.ingles { display: none; }</style></noscript>
 </body>

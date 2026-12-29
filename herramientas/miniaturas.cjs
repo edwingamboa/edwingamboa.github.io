@@ -6,11 +6,42 @@ const path = require('path');
 const BASE = process.env.BASE || 'https://edwingamboa.github.io/';
 const nada = async () => {};
 
+const empezarDia = (p) => p.getByText('Empezar mi día').click();
+
+// Sofi contenta en un punto de la calle: se escribe en la partida guardada y se vuelve a abrir.
+const enLaCalle = (x) => async (p) => {
+  await empezarDia(p);
+  await p.goto(`${BASE}sofis-land/version.json`); // al salir, el juego guarda
+  await p.evaluate((x) => {
+    const g = JSON.parse(localStorage.getItem('sofisland-save'));
+    for (const n in g.needs) if (typeof g.needs[n] === 'number') g.needs[n] = 95;
+    for (const tarea of g.plan) tarea.status = 'done'; // sin pendientes que la pongan triste
+    Object.assign(g, { location: 'street', mallFloor: 0, minutes: 630, satisfaction: 95, mood: 'glücklich' });
+    Object.assign(g.player, { x, y: 1200 });
+    localStorage.setItem('sofisland-save', JSON.stringify(g));
+  }, x);
+  await p.goto(`${BASE}sofis-land/`, { waitUntil: 'load' });
+};
+
+// ¡Llevame, ve! deja window.__juego para poner el viaje de alguien en un metro exacto.
+const viaje = (quien, metro) => async (p) => {
+  await p.waitForFunction(() => window.__juego);
+  await p.evaluate(([quien, metro]) => {
+    const j = window.__juego;
+    j.parar();
+    j.dia();
+    j.empezar(quien, 2);
+    j.despejar();
+    j.ir(metro, 1);
+    for (let k = 0; k < 3; k++) j.paso(0.016);
+    for (const e of ['globo', 'lugar']) document.getElementById(e).classList.remove('ya');
+  }, [quien, metro]);
+};
+
 // Qué hacer en cada página antes de la foto, para mostrar el juego y no un formulario.
+// Una lista da varias fotos: nombre.jpg, nombre-2.jpg, nombre-3.jpg…
 const paginas = {
-  'sofis-land': async (p) => {
-    await p.getByText('Empezar mi día').click();
-  },
+  'sofis-land': [empezarDia, enLaCalle(1900), enLaCalle(3990), enLaCalle(6190)],
   memory: async (p) => {
     await p.getByText('Lokal').first().click();
     await p.getByPlaceholder('Spieler 1').fill('Ana');
@@ -36,34 +67,22 @@ const paginas = {
     // La fecha de la versión no va en la portada: envejece.
     await p.addStyleTag({ content: '#version { visibility: hidden }' });
   },
-  'llevame-ve': async (p) => {
-    // El juego deja window.__juego para poner el viaje en un punto exacto.
-    await p.waitForFunction(() => window.__juego);
-    await p.evaluate(() => {
-      const j = window.__juego;
-      j.parar();
-      j.dia();
-      j.empezar('don-chucho', 2);
-      j.despejar();
-      j.ir(446, 1);
-      for (let k = 0; k < 3; k++) j.paso(0.016);
-      for (const e of ['globo', 'lugar']) document.getElementById(e).classList.remove('ya');
-    });
-  },
+  'llevame-ve': [viaje('don-chucho', 446), viaje('wilson', 604), viaje('dona-nelly', 66), viaje('segundo-piso', 478)],
 };
 
-async function tomar(navegador, nombre) {
+async function tomar(navegador, nombre, preparar, n) {
   const p = await navegador.newPage({
     viewport: { width: 960, height: 600 },
     deviceScaleFactor: 1.5,
   });
   await p.goto(`${BASE}${nombre}/`, { waitUntil: 'load', timeout: 40000 });
   await p.waitForTimeout(2500);
-  await paginas[nombre](p);
+  await preparar(p);
   await p.waitForTimeout(nombre === 'memory' ? 0 : 2000);
-  const destino = path.join(__dirname, '..', 'miniaturas', `${nombre}.jpg`);
+  const destino = path.join(__dirname, '..', 'miniaturas', `${nombre}${n ? `-${n + 1}` : ''}.jpg`);
   await p.screenshot({ path: destino, type: 'jpeg', quality: 80 });
-  console.log('lista', nombre);
+  console.log('lista', path.basename(destino));
+  await p.close();
 }
 
 (async () => {
@@ -72,7 +91,9 @@ async function tomar(navegador, nombre) {
   const navegador = await chromium.launch({
     args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
   });
-  const r = await Promise.allSettled(nombres.map((n) => tomar(navegador, n)));
+  const r = await Promise.allSettled(nombres.map(async (nombre) => {
+    for (const [n, preparar] of [paginas[nombre]].flat().entries()) await tomar(navegador, nombre, preparar, n);
+  }));
   await navegador.close();
   r.forEach((x, i) => {
     if (x.status === 'rejected') {
